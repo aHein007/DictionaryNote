@@ -1,6 +1,5 @@
 #include <stdio.h>
-#include "feature.h"
-#include "menu.h"
+#include <stdlib.h>
 #define SIZE 100
 
 int userOption(int option);
@@ -13,8 +12,15 @@ struct dictionary{
 
 struct dictionary data[SIZE];
 
+#include "menu.h"
+#include "feature.h"
+
+
 int main(){
-    int user_option =0;
+
+    while (1)
+    {
+       int user_option =0;
     printf("#####Welcome To Dictionary#####\n");
 
     printf("1. Add Word\n");
@@ -26,13 +32,29 @@ int main(){
     printf("7. Flash Card\n");
     printf("8. Exit\n");
 
+   
     printf("Please Enter number:");
-    scanf("%d",&user_option);
+    int result = scanf("%d",&user_option); // result 0 is buffer is have , 1 is not have buffer
+        if(result != 1){
+            int c;
+            while ((c=getchar()) != '\n' && c == EOF);
+            printf("\nPlease enter number type!\n");
+            continue;
+        }
+        userOption(user_option);
+        return 0;
+    }
 
-    userOption(user_option);
-
-
-    return 0;
+  
+   
 }
+
+
+/*
+Loop ရဲ့ condition c != '\n' && c != EOF က “Enter (\n) သို့မဟုတ် input ကုန်ခြင်း (EOF) မတွေ့မချင်း ဆက်ဖတ်ပြီး ပစ်ပါ” လို့ ဆိုလိုတယ်။ Loop body က ; တစ်ခုတည်း (ဘာမှမလုပ်ဘူး)၊ ဖတ်ပြီး ပစ်တာကိုက condition ထဲမှာ ပြီးသွားတာ။
+
+ပြီးရင် buffer က ဗလာ ဖြစ်သွားတယ်။
+
+*/
 
 

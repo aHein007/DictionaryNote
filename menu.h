@@ -1,5 +1,6 @@
 #ifndef MENU
 #define MENU
+#include "feature.h"
 
 int userOption(int option){
      switch(option){
