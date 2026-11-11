@@ -6,6 +6,12 @@
 #define FEATURE
 
 int isDigitCheck(char *word);
+void displayWords();
+int searchWords();
+int main();
+
+//global varable
+int db_count =0;
 
 void addWord(){
     char word[50];
@@ -49,6 +55,8 @@ void addWord(){
              system("cls");
             printf("Your Word have Added successfully !\n");
             fclose(fptr);
+
+            main();
         }
 
         // data show 
@@ -68,11 +76,62 @@ void addWord(){
 
             fclose(fptr1);
         }
-        
+}
 
-        
-        
-       }
+
+
+void displayWords(){
+    char showWord[50];
+    char showDef[50];
+    char user_choice[2];
+    int i =1;
+     db_count =0;
+    FILE *fptr = fopen("dictionary.txt","r");
+
+    if(fptr == NULL) 
+    printf("your txt file have error\n");
+
+    printf("####DisplayAllWords####\n");
+    
+    while(fscanf(fptr," %[^|]|%[^\n]",showWord,showDef) != EOF){
+        strcpy(data[db_count].word,showWord);
+        strcpy(data[db_count].definition,showDef);
+        db_count++;
+
+        printf("%d. %s - %s\n",i++,showWord,showDef);
+       
+    }
+    
+
+    if(db_count == 0) printf("No added words!\n");
+    else{
+    printf("Do you want to sort words?(Y/N)\n>>");
+    scanf("%s",user_choice);
+
+    if(user_choice[0] == 'Y' || user_choice[0] == 'y') {
+        for(int i =0 ; i < db_count-1; i++){
+            for(int j =i+1; j <db_count;j++){
+                if(strcmp(data[i].word,data[j].word) > 0){
+                    struct dictionary db_temp = data[i];
+                    data[i] = data[j];
+                    data[j] = db_temp;
+                }
+            }
+           
+        }
+
+        int i =0;
+        printf("####Sorted Data####\n");
+        while(i < db_count){
+            printf("%d. %s - %s\n",i+1,data[i].word,data[i].definition);
+            i++;
+        }
+
+    
+    }
+    else if(user_choice[0] == 'N' || user_choice[0] == 'n') main();
+    }
+}
        
         
 int isDigitCheck(char *word){
@@ -84,6 +143,56 @@ int isDigitCheck(char *word){
 
     return 0;
 }
+
+
+int searchWords(){
+    char s_word[50];
+    char s_def[50];
+    char user_search[50];
+    int data_found =0;
+    int i=0;
+    int data_count =1;
+
+    printf("Please Search your Word:");
+    scanf("%s",user_search);
+
+    //show error if user search is numbers!
+    
+
+    FILE *fptr = fopen("dictionary.txt","r");
+    while(fscanf(fptr," %[^|]|%[^\n]",s_word,s_def) != EOF){
+
+        char userDataLow[50];
+        char dbDataLow[50];
+
+           for( i =0 ; user_search[i] != '\0'; i++){
+                userDataLow[i]=tolower(user_search[i]);
+                dbDataLow[i]=tolower(s_word[i]);
+            }
+
+             //confined the end of array
+            userDataLow[i] ='\0';
+            dbDataLow[i] ='\0';
+
+           // strstr is return NULL
+            if(strstr(dbDataLow,userDataLow) != NULL){ //strstr() က '\0' နဲ့ဆုံးတဲ့ string ကို မျှော်လင့်ပါတယ်။
+                
+                data_found =1;
+                printf("%d. %s - %s\n",data_count++,s_word,s_def);
+            }
+        db_count++;
+    };
+
+      if(data_found==0) {
+            printf("Your search data not found!\n");
+            searchWords();
+         };
+
+    fclose(fptr);
+}
+
+
+
 
 
 #endif

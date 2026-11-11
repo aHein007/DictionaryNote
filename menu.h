@@ -8,10 +8,10 @@ int userOption(int option){
         addWord();
         break;
         case 2:
-        printf("this is display word");
+        displayWords();
         break;
         case 3:
-        printf("this is search word");
+        searchWords();
         break;
         case 4:
         printf("this is delete word");

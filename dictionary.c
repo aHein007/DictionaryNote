@@ -20,7 +20,7 @@ int main(){
 
     while (1)
     {
-       int user_option =0;
+    int user_option =0;
     printf("#####Welcome To Dictionary#####\n");
 
     printf("1. Add Word\n");

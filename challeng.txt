@@ -1,0 +1,7 @@
+1.show error when we don't have a word in display list // done
+2.show input error in all input
+3.when the same word add --> show the error 
+4. make the show the word add list
+5. make Edit word
+6.search with case sensitive and SubStringSearch 
+7.( Ascending / Descending )sort in display all word 
