@@ -10,7 +10,7 @@ void displayWords();
 int searchWords();
 int main();
 
-//global varable
+//global variable
 int db_count =0;
 
 void addWord(){
@@ -133,18 +133,6 @@ void displayWords(){
     }
 }
        
-        
-int isDigitCheck(char *word){
-    for(int i =0 ; word[i] != '\0';i++){
-            if(isdigit(word[i])){
-               return 1;
-            }
-        }
-
-    return 0;
-}
-
-
 int searchWords(){
     char s_word[50];
     char s_def[50];
@@ -153,11 +141,20 @@ int searchWords(){
     int i=0;
     int data_count =1;
 
-    printf("Please Search your Word:");
-    scanf("%s",user_search);
+    while(1){
+        printf("Please Search your Word:");
+        scanf("%s",user_search);
+
+        int result =isDigitCheck(user_search);
+        if(result == 1){
+            printf("Please enter character type!\n");
+            continue;
+        }
+        break;
+    }
 
     //show error if user search is numbers!
-    
+
 
     FILE *fptr = fopen("dictionary.txt","r");
     while(fscanf(fptr," %[^|]|%[^\n]",s_word,s_def) != EOF){
@@ -176,7 +173,6 @@ int searchWords(){
 
            // strstr is return NULL
             if(strstr(dbDataLow,userDataLow) != NULL){ //strstr() က '\0' နဲ့ဆုံးတဲ့ string ကို မျှော်လင့်ပါတယ်။
-                
                 data_found =1;
                 printf("%d. %s - %s\n",data_count++,s_word,s_def);
             }
@@ -193,6 +189,16 @@ int searchWords(){
 
 
 
+int isDigitCheck(char *word){
+    int i =0;
+   while(word[i] != '\0'){
+        if(isdigit(word[i])){
+            return 1;
+        };
+        i++;
+   }
 
+   return 0;
+}
 
 #endif
