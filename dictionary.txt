@@ -1,12 +1,7 @@
-happy|need for everybody
-sad|everybody is hate
-thankful|thank for god for my human being.
-beautiful|this is my girlfriend
-lose|this is for manchester united
-first|this is for arsenal
-hello|is greeting
-sun flower|this is my girlfriend
-apple|this is your heart
-cat|this is my girlfriend
-win|khaing of girlfriend
-hello|greeting
+1|happy|it everybody wanted
+2|sad|it every body hated
+3|apple|this is a fruit
+4|flower|this is my girl
+5|orange|this is yellow
+6|hello|this is greeting
+7|How are You?|this is greeting in english

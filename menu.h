@@ -14,7 +14,7 @@ int userOption(int option){
         searchWords();
         break;
         case 4:
-        printf("this is delete word");
+        deleteWords();
         break;
         case 5:
         printf("this is update word");

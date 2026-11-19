@@ -8,15 +8,39 @@
 int isDigitCheck(char *word);
 void displayWords();
 int searchWords();
+int nextId();
 int main();
 
 //global variable
 int db_count =0;
+int id_counter =1;
+
+//next id count function
+int nextId(){
+    int save_id = 0;
+    int last_id =0;
+    char w[50];
+    char d[50];
+    
+    FILE *id_fptr = fopen("dictionary.txt","r");
+    
+    if(id_fptr == NULL)
+    return 1;
+                                            // 1
+    while(fscanf(id_fptr,"%d|%[^|]|%[^\n]",&save_id,w,d) == 3){
+            //1    >= 0
+        if(save_id >= last_id){
+            last_id = save_id; // last_id = 1
+        }
+
+    }
+    fclose(id_fptr);
+    return last_id + 1;
+};
 
 void addWord(){
     char word[50];
     char def[50];
-    int db_count =0;
     int i =0;
     
         //word input
@@ -33,6 +57,8 @@ void addWord(){
             
             break;
         };
+
+      
         /// definition input
         while(1){
             printf("Enter the definition word:");
@@ -51,8 +77,9 @@ void addWord(){
         if(fptr == NULL)
             printf("Your txt file have error");
         else{
-            fprintf(fptr,"%s|%s\n",word,def);
-             system("cls");
+            int next_id = nextId(); // return id = 1 and more
+            fprintf(fptr,"%d|%s|%s\n",next_id,word,def);
+            system("cls");
             printf("Your Word have Added successfully !\n");
             fclose(fptr);
 
@@ -79,13 +106,12 @@ void addWord(){
 }
 
 
-
 void displayWords(){
     char showWord[50];
     char showDef[50];
     char user_choice[2];
-    int i =1;
-     db_count =0;
+    int i =0;
+    db_count =0;
     FILE *fptr = fopen("dictionary.txt","r");
 
     if(fptr == NULL) 
@@ -93,7 +119,7 @@ void displayWords(){
 
     printf("####DisplayAllWords####\n");
     
-    while(fscanf(fptr," %[^|]|%[^\n]",showWord,showDef) != EOF){
+    while(fscanf(fptr,"%d|%[^|]|%[^\n]",&i,showWord,showDef) != EOF){
         strcpy(data[db_count].word,showWord);
         strcpy(data[db_count].definition,showDef);
         db_count++;
@@ -143,8 +169,9 @@ int searchWords(){
 
     while(1){
         printf("Please Search your Word:");
-        scanf("%s",user_search);
+        scanf(" %[^\n]",user_search);
 
+        //show error if user search is numbers!
         int result =isDigitCheck(user_search);
         if(result == 1){
             printf("Please enter character type!\n");
@@ -153,11 +180,8 @@ int searchWords(){
         break;
     }
 
-    //show error if user search is numbers!
-
-
-    FILE *fptr = fopen("dictionary.txt","r");
-    while(fscanf(fptr," %[^|]|%[^\n]",s_word,s_def) != EOF){
+     FILE *fptr = fopen("dictionary.txt","r");
+    while(fscanf(fptr,"%d|%[^|]|%[^\n]",&data_count,s_word,s_def) != EOF){
 
         char userDataLow[50];
         char dbDataLow[50];
@@ -174,7 +198,7 @@ int searchWords(){
            // strstr is return NULL
             if(strstr(dbDataLow,userDataLow) != NULL){ //strstr() က '\0' နဲ့ဆုံးတဲ့ string ကို မျှော်လင့်ပါတယ်။
                 data_found =1;
-                printf("%d. %s - %s\n",data_count++,s_word,s_def);
+                printf("%d. %s - %s\n",data_count,s_word,s_def);
             }
         db_count++;
     };
@@ -187,6 +211,33 @@ int searchWords(){
     fclose(fptr);
 }
 
+int deleteWords(){
+    char user_choice[50];
+    char del_word[50];
+    char del_def[50];
+    int delete_found =0;
+    int id=0;
+
+    
+
+    FILE *fptr = fopen("dictionary.txt","r");
+
+   if(fptr == NULL) printf("your txt file have error\n");
+
+   else{
+        printf("####Word List####\n");
+
+        while(fscanf(fptr,"%d|%[^|]|%[^\n]",&id,del_word,del_def) == 3){
+          printf("%d. %s - %s\n",id,del_word,del_def);
+        }
+
+
+        printf("Enter Your delete word exactly:");
+        scanf(" %[^\n]",user_choice);
+
+        if(user_choice){}
+   }
+}
 
 
 int isDigitCheck(char *word){
