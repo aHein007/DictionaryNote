@@ -4,4 +4,4 @@
 4|flower|this is my girl
 5|orange|this is yellow
 6|hello|this is greeting
-7|How are You?|this is greeting in english
+7|How are you?|this is greeting in english

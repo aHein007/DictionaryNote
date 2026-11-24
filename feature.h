@@ -217,25 +217,90 @@ int deleteWords(){
     char del_def[50];
     int delete_found =0;
     int id=0;
-
+    int i=0;
+    char del_per[1];
     
 
     FILE *fptr = fopen("dictionary.txt","r");
+     FILE *fptr1 = fopen("deleteWord.txt","w");
 
    if(fptr == NULL) printf("your txt file have error\n");
 
    else{
         printf("####Word List####\n");
 
+        //show Data For delete list
         while(fscanf(fptr,"%d|%[^|]|%[^\n]",&id,del_word,del_def) == 3){
           printf("%d. %s - %s\n",id,del_word,del_def);
         }
 
+        
+
+        FILE *del_fptr = fopen("dictionary.txt","r");
 
         printf("Enter Your delete word exactly:");
         scanf(" %[^\n]",user_choice);
+        
+    
+        while(fscanf(del_fptr,"%d|%[^|]|%[^\n]",&id,del_word,del_def) == 3){
+          
+            // word count for exactly search delete word
+            int db_word_count = strlen(del_word); // all data count from dictionary.txt
+            int user_wordCount =strlen(user_choice); //3
 
-        if(user_choice){}
+            char db_word[50];
+            char user_word[50];
+
+            // word check for exactly search delete word
+           if(db_word_count == user_wordCount){// check count
+           
+            for( i =0; user_choice[i] != '\0'; i++){
+                        db_word[i] =tolower(del_word[i]);// ၃ လုံး ရှိတဲ့ကောင်ကိုပဲ loop လုပ်ပါ။
+                        user_word[i] = tolower(user_choice[i]);
+                }
+
+                db_word[i] = '\0';
+                user_word[i] = '\0';
+
+            if(strcmp(db_word,user_word) == 0){// check spelling
+               
+                delete_found = 1;
+               
+                //get/show delete word
+                printf("%d %s - %s\n",id,db_word,del_def);
+            
+               
+                printf("Are you sure want to delete?(Y/n):>>");
+                scanf("%s",del_per);
+
+                if(del_per[0] == 'Y' || del_per[0] == 'y'){
+                 continue;
+                }else{
+                    exit(1);
+                }
+
+            }
+           }
+
+           
+          
+        fprintf(fptr1,"%d|%s|%s\n",id,del_word,del_def);
+            
+        
+           
+        }
+
+        if(delete_found == 0) printf("No found data delete word!Try again\n");
+
+        fclose(del_fptr);
+        fclose(fptr1);
+        fclose(fptr);
+        remove("dictionary.txt");
+        rename("deleteWord.txt","dictionary.txt");
+        
+
+
+       
    }
 }
 
