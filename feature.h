@@ -267,13 +267,14 @@ int deleteWords(){
                 delete_found = 1;
                
                 //get/show delete word
-                printf("%d %s - %s\n",id,db_word,del_def);
+                printf("%d. %s - %s\n",id,db_word,del_def);
             
-               
+                //permission delete word
                 printf("Are you sure want to delete?(Y/n):>>");
                 scanf("%s",del_per);
 
                 if(del_per[0] == 'Y' || del_per[0] == 'y'){
+                // when delete word is found skip the loop!// fprintf fptr1 is will not run
                  continue;
                 }else{
                     exit(1);
@@ -281,13 +282,8 @@ int deleteWords(){
 
             }
            }
-
-           
-          
-        fprintf(fptr1,"%d|%s|%s\n",id,del_word,del_def);
-            
-        
-           
+        //when delete word is not found
+           fprintf(fptr1,"%d|%s|%s\n",id,del_word,del_def); //fptr1 is deleteWord.txt
         }
 
         if(delete_found == 0) printf("No found data delete word!Try again\n");
@@ -297,12 +293,97 @@ int deleteWords(){
         fclose(fptr);
         remove("dictionary.txt");
         rename("deleteWord.txt","dictionary.txt");
-        
-
-
-       
-   }
+    }
 }
+
+
+//update Word
+
+ int updateWords(){
+    char u_word[50];
+    char u_def[50];
+    int id = nextId();
+    int user_id = 0;
+    int found_id =0;
+    char user_choice[0];
+
+    FILE *s_fptr =fopen("dictionary.txt","r");
+    
+    printf("####Update Page####\n");
+    //show the update data
+    while(fscanf(s_fptr,"%d|%[^|]|%[^\n]",&id,u_word,u_def) == 3){
+        printf("%d. %s - %s\n",id,u_word,u_def);
+    }
+
+    fclose(s_fptr);
+
+    char word[50];
+    char def[50];
+    int db_id;
+    char user_update_word[50];
+    char user_update_def[50];
+
+    FILE *u_fptr1 = fopen("dictionary.txt","r");
+    FILE *u_update = fopen("updateWord.txt","w");
+
+    while(1){
+        printf("Please Enter update id:");
+        int result =scanf("%d",&user_id);
+
+        if(result != 1){
+            int ch;
+            while((ch=getchar()) != '\n' && ch != EOF);
+            printf("Try again enter a id (number)\n");
+            continue;
+        }
+       break;
+    }
+
+    //search data base id
+   
+
+    if(u_fptr1 == NULL) printf("your txt file not found!");
+
+    else{
+        while(fscanf(u_fptr1,"%d|%[^|]|%[^\n]",&db_id,word,def) == 3){
+            if(user_id == db_id){
+                found_id = 1;
+                //show user update data
+                printf("%d. %s - %s\n",db_id,word,def);
+
+                //user permission
+                printf("Do you want to update this word(Y/n):>>");
+                scanf("%s",user_choice);
+                if(user_choice[0] == 'Y' || user_choice[0] == 'y'){
+                    printf("Enter your update word:");
+                    scanf(" %[^\n]",user_update_word);
+
+                    printf("Enter your definition word:");
+                    scanf(" %[^\n]",user_update_def);
+
+                    fprintf(u_update,"%d|%s|%s\n",db_id,user_update_word,user_update_def);
+
+                    printf("Your word is updated!\n");
+
+                    printf("%d. %s - %s\n",db_id,user_update_word,user_update_def);
+                }else{
+                    exit(1);
+                }
+            }else{
+                 fprintf(u_update,"%d|%s|%s\n",db_id,word,def);
+            }
+
+           
+        };
+    if(found_id == 0) printf("Update data not found!");
+    }
+        fclose(u_fptr1);
+        fclose(u_update);
+        remove("dictionary.txt");
+        rename("updateWord.txt","dictionary.txt");
+
+    //FILE *u_fptr = fopen("dictionary.txt",)
+ }
 
 
 int isDigitCheck(char *word){

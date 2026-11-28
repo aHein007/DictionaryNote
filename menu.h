@@ -17,13 +17,10 @@ int userOption(int option){
         deleteWords();
         break;
         case 5:
-        printf("this is update word");
+        updateWords();
         break;
         case 6:
         printf("this is fav word");
-        break;
-        case 7:
-        printf("this is flash card");
         break;
         default:
         printf("this is exit");

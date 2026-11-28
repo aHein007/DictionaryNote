@@ -3,5 +3,5 @@
 3.when the same word add --> show the error 
 4. make the show the word add list
 5. make Edit word
-6.search with case sensitive and SubStringSearch 
-7.( Ascending / Descending )sort in display all word 
+6.search with case sensitive and SubStringSearch //done 
+7.( Ascending / Descending )sort in display all word //done

@@ -29,7 +29,6 @@ int main(){
     printf("4. Delete Words\n");
     printf("5. Update Definition Words\n");
     printf("6. Fav Words\n");
-    printf("7. Flash Card\n");
     printf("8. Exit\n");
 
    
