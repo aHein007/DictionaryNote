@@ -20,7 +20,7 @@ int userOption(int option){
         updateWords();
         break;
         case 6:
-        printf("this is fav word");
+        favWords();
         break;
         default:
         printf("this is exit");

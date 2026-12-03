@@ -1,0 +1,5 @@
+1|hello|welcome to my definition apk
+2|flower|this is greeting fav
+3|apple|this is greeting fav
+4|car|one day , I can buy it!!
+5|happy|this is greeting 

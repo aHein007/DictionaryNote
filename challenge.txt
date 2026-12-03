@@ -1,7 +1,10 @@
 1.show error when we don't have a word in display list // done
-2.show input error in all input
+2.show input error in all input 
 3.when the same word add --> show the error 
-4. make the show the word add list
-5. make Edit word
+4. make the show the word add list //done
+5. make Edit word //done
 6.search with case sensitive and SubStringSearch //done 
 7.( Ascending / Descending )sort in display all word //done
+8.date in favorite word
+9.display in fav sorting
+10.unfavorite word
