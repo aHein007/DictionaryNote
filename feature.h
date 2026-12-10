@@ -394,7 +394,7 @@ int favWords(){
    char user_word[50];
    int found_data =0;
    
-   //for show fav words
+   //for show fav words(not fav list)
    if(fptr == NULL) printf("you txt file have error");
    else{
         while(fscanf(fptr,"%d|%[^|]|%[^\n]",&id,word,def) == 3)
@@ -408,7 +408,7 @@ int favWords(){
    FILE *f_fptr = fopen("dictionary.txt","r");
    FILE  *fav_fptr = fopen("favorite.txt","w");
    
-   char user_choice[0];
+   char user_choice[10];
    printf("Enter your favorite word:");
    scanf(" %[^\n]",user_word);
 
@@ -417,13 +417,20 @@ int favWords(){
         // search fav word 
         if(strcmp(word,user_word) == 0){
             found_data =1;
-            printf("Do you want to add the favorite word?(Y/n)");
-            scanf("%s",user_choice);
+            printf("Do you want to (favorite/unfavorite) word?(f/u):>>");
+            scanf("%9s",user_choice);
 
-            if(user_choice[0] == 'Y' || user_choice[0] == 'y'){
+            if(user_choice[0] == 'F' || user_choice[0] == 'f'){
                 // ‌add fav word in favorite.txt
-                fprintf(fav_fptr,"%d|%s|%s fav\n",id,word,def);
+                fprintf(fav_fptr,"%d|%s|%s (fav)\n",id,word,def);
                 printf("You word have been added in fav list!\n");
+             }else if(user_choice[0] == 'U' || user_choice[0] == 'u'){
+                  int def_count = strlen(def);
+                  if(def_count >= 6 && strcmp(&def[def_count - 5],"(fav)") == 0){ // string pointer ကို ၅ နေ ရာ နုတ်။
+                    def[def_count - 6] = '\0'; //(fav) original is 5 index but space is one index , total =6 // 6 is for count space //11- 6 = 5
+                  }
+                   fprintf(fav_fptr,"%d|%s|%s\n",id,word,def);
+                  // for coding unfav is here!!
              }
         }else{
             fprintf(fav_fptr,"%d|%s|%s\n",id,word,def);
@@ -449,9 +456,9 @@ int favWords(){
             
             while (fscanf(f_ptr,"%d|%[^|]|%[^\n]",&id,fav_word,fav_def) == 3)
             {
-                if(strlen(fav_def) >= 3){// check 3 or more
-                    int def_count = strlen(fav_def) - 3; // 9-3=6 //find last index of "fav"
-                    if(strcmp(&fav_def[def_count],"fav") == 0){
+                if(strlen(fav_def) >= 5){// check 5 or more
+                    int def_count = strlen(fav_def) - 5; // 11-5=6 //find last index of "(fav)" eg.hello (fav) = count is 11 . so 11-5(fav) =6 //
+                    if(strcmp(&fav_def[def_count],"(fav)") == 0){
                         printf("%d. %s - %s\n",id,fav_word,fav_def);
                     }
                          
@@ -478,3 +485,17 @@ int isDigitCheck(char *word){
 }
 
 #endif
+
+/*
+h  e  l  l  o  b  r  o     (  f  a   v  )  \0  -> h  e  l  l  o  b  r  o  \0     9 is hello bro of the last index not for (fav)
+0  1  2  3  4  5  6  7  8  9 10  11  12 13 14     0  1  2  3  4  5  6  7   8
+
+
+14 - 5 = 9 (fav)
+           (unfav)
+
+14 - 6 = 8
+
+
+pointer move -> &fav_def[def_count]
+*/

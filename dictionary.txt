@@ -1,6 +1,5 @@
-1|hello|welcome to my definition apk
-2|flower|this is greeting
-3|apple|this is greeting fav
-4|car|one day , I can buy it!!
-5|happy|this is greeting  fav
-6|first|this is arsenal fav
+1|hello|welcome to my definition apk (fav)
+2|flower|this is beautiful (fav)
+3|fire|so hot and fire 
+5|happy|this is pleasure
+6|first|this is arsenal (fav)

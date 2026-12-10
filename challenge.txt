@@ -8,3 +8,4 @@
 8.date in favorite word
 9.display in fav sorting
 10.unfavorite word
+11.next fav error
